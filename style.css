@@ -1,0 +1,437 @@
+/* --- ANIMASI KEYFRAMES --- */
+
+/* Animasi Slide-up (untuk Hero Section) */
+@keyframes slideInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px); 
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0); 
+    }
+}
+
+/* Animasi Teks Bergerak Bolak-balik (untuk Judul Utama Hero) */
+@keyframes marqueeEffect {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(20px); }
+    100% { transform: translateX(0); }
+}
+
+/* Animasi Teks Berjalan Terus-menerus (untuk Status Bar) */
+@keyframes runningText {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+
+/* --- RESET DASAR & GLOBAL --- */
+
+body {
+    /* Opsi 2: Charcoal */
+    background-color: #161B22; 
+    color: #E6EDF3;
+    
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.container {
+    width: 80%;
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+h3 {
+    text-align: center;
+    font-size: 2em;
+    color: #38A779; /* Aksen Hijau Zamrud */
+    margin-bottom: 40px;
+}
+
+h4 {
+    color: #38A779;
+}
+
+
+/* --- BAGIAN HEADER/NAVIGASI --- */
+
+header {
+    background-color: #161B22; 
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #21262D; 
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo h1 {
+    color: #38A779; 
+    font-size: 1.5em;
+    margin: 0;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links li a {
+    color: #E6EDF3;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+    padding: 5px 0;
+}
+
+.nav-links li a:hover {
+    color: #38A779;
+}
+
+/* Navigasi Aktif (Active State) */
+header nav ul li a.active {
+    color: #38A779 !important; /* Warna Hijau Zamrud saat aktif */
+    border-bottom: 2px solid #38A779;
+    padding-bottom: 5px;
+}
+
+/* Tombol CTA di Navigasi */
+.nav-cta-button {
+    background-color: #E6EDF3; 
+    color: #161B22 !important;
+    padding: 8px 18px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    margin-left: 25px; 
+}
+
+.nav-cta-button:hover {
+    background-color: #CCD6F6;
+}
+
+
+/* --- BAGIAN HERO --- */
+
+.hero-layout {
+    background-color: #332C3A; 
+    padding: 100px 0 150px 0;
+}
+
+.hero-main-content {
+    display: flex;
+    align-items: center;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative; 
+}
+
+/* Gaya Animasi Slide-up untuk semua elemen Hero */
+.hero-main-content .text-content,
+.hero-main-content .profile-img-hero,
+.main-cta-button {
+    opacity: 0; 
+    animation-fill-mode: forwards; 
+}
+
+.profile-img-hero {
+    width: 350px; 
+    height: auto;
+    object-fit: cover;
+    position: absolute; 
+    left: -100px; 
+    bottom: -100px; 
+    z-index: 1; 
+    border-radius: 0; 
+    
+    /* Animasi Gambar Slide-up */
+    animation-name: slideInUp;
+    animation-duration: 0.8s;
+    animation-delay: 0.2s; 
+    animation-timing-function: ease-out;
+}
+
+.text-content {
+    margin-left: 280px; 
+    max-width: 600px;
+    z-index: 2;
+    
+    /* Animasi Container Teks Slide-up */
+    animation-name: slideInUp;
+    animation-duration: 0.8s;
+    animation-delay: 0.5s; 
+    animation-timing-function: ease-out;
+}
+
+.text-content h2 {
+    font-size: 3.5em;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: #E6EDF3;
+    
+    /* ANIMASI TEKS BERGERAK BOLAK-BALIK */
+    animation: marqueeEffect 5s ease-in-out infinite alternate;
+}
+
+.hero-tagline {
+    font-size: 1.3em;
+    color: #CCD6F6;
+    margin-bottom: 30px;
+    
+    /* ANIMASI TEKS BERGERAK BOLAK-BALIK */
+    animation: marqueeEffect 5s ease-in-out infinite alternate;
+}
+
+/* Marquee Teks Tambahan di Hero */
+.marquee-text-hero {
+    max-width: 100%;
+    overflow: hidden;
+    margin: 15px 0; 
+    padding: 10px 0;
+    border-top: 1px solid #38A779; 
+    border-bottom: 1px solid #38A779;
+    white-space: nowrap; 
+}
+
+.marquee-text-hero p {
+    color: #38A779; 
+    font-size: 0.9em;
+    font-weight: bold;
+    display: inline-block;
+    
+    /* Animasi Teks Berjalan */
+    animation: runningText 25s linear infinite; 
+    
+    opacity: 1; 
+    animation-fill-mode: none; 
+}
+
+/* Tombol Aksi Utama di Hero */
+.main-cta-button {
+    background-color: #38A779; 
+    color: #161B22; 
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: background-color 0.3s;
+    display: inline-block;
+    
+    /* Animasi Tombol Slide-up */
+    animation-name: slideInUp;
+    animation-duration: 0.8s;
+    animation-delay: 1s; 
+    animation-timing-function: ease-out;
+}
+
+.main-cta-button:hover {
+    background-color: #4CAF89;
+}
+
+/* STATUS BAR (BAR BAWAH) - Teks Berjalan Terus-menerus */
+.status-bar {
+    background-color: #4B4453; 
+    padding: 15px 0;
+    overflow: hidden; 
+    position: fixed; 
+    bottom: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+    white-space: nowrap; 
+    box-sizing: border-box;
+}
+
+.status-bar p {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.9em;
+    color: #E6EDF3;
+    display: inline-block; 
+
+    /* Terapkan Animasi Teks Berjalan */
+    animation: runningText 15s linear infinite; 
+}
+
+
+/* --- BAGIAN TENTANG SAYA --- */
+
+#about {
+    background-color: #161B22; 
+}
+
+.about-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 50px;
+    align-items: start; 
+}
+
+.about-bio {
+    line-height: 1.8;
+    font-size: 1.1em;
+    color: #CCD6F6; 
+}
+
+.about-bio p {
+    margin-bottom: 20px;
+}
+
+.about-skills h4 {
+    color: #38A779; 
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.skills-list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 15px 30px;
+    list-style: none;
+    padding: 0;
+}
+
+.skills-list-grid li {
+    font-size: 1em;
+    color: #E6EDF3;
+    position: relative;
+    padding-left: 20px;
+}
+
+.skills-list-grid li::before {
+    content: "✔️"; 
+    color: #38A779; 
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-right: 5px;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+
+/* --- BAGIAN PROYEK & KONTAK --- */
+
+#projects {
+    background-color: #161B22; 
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.project-card {
+    background-color: #21262D; 
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s;
+    border: 1px solid #21262D; 
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+}
+
+.project-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.project-card h4 {
+    margin-top: 0;
+}
+
+/* Link Proyek */
+.project-link {
+    display: inline-block;
+    margin-right: 10px;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #38A779; 
+    color: #161B22; 
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.project-link.github-link {
+    background-color: #44475A; 
+    color: #E6EDF3;
+}
+
+/* BAGIAN KONTAK */
+.contact-form {
+    max-width: 500px;
+    margin: 0 auto 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    padding: 12px;
+    border: 1px solid #44475A; 
+    border-radius: 4px;
+    font-size: 1em;
+    background-color: #21262D; 
+    color: #E6EDF3;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+/* Tombol Kirim di formulir kontak */
+.cta-button {
+    background-color: #38A779; 
+    color: #161B22 !important; 
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+.cta-button:hover {
+    background-color: #4CAF89;
+}
